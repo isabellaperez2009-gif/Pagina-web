@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contáctame VIP | AURELIA PARIS</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        ENVÍO ASEGURADO DE CORTESÍA EN COMPRAS SUPERIORES A Bs. 1,800 | EDICIÓN LIMITADA ORO 24K
+    </div>
+
+    <header class="navbar">
+        <a href="/index.html" class="logo" style="text-decoration: none;">AURELIA<span>PARIS</span></a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="/index.html">Inicio</a></li>
+                <li><a href="/page/tratamientos.html">Tratamientos</a></li>
+                <li><a href="/page/planchas.html">Planchas</a></li>
+                <li><a href="/page/rizadoras-secadoras.html">Rizadoras & Secadoras</a></li>
+                <li><a href="/page/contactame.html" class="active">Contáctame</a></li>
+            </ul>
+        </nav>
+        <button class="cart-btn" onclick="toggleCart()">
+            Bolsa (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <section class="catalog-section dark-burgundy-bg contact-section">
+        <div class="section-header">
+            <span>ATENCIÓN PERSONALIZADA VIP</span>
+            <h2>Contáctame</h2>
+            <div class="gold-divider"></div>
+            <p class="contact-desc">Asesoramiento exclusivo para elegir el tratamiento o herramienta ideal para tu cabello. Haz clic en tu plataforma preferida para abrir la aplicación directamente:</p>
+        </div>
+
+        <div class="social-grid">
+            <a href="https://wa.me/59170000000?text=Hola,%20quisiera%20información%20sobre%20los%20productos%20de%20Aurelia%20Paris" target="_blank" rel="noopener noreferrer" class="social-card">
+                <i class="fa-brands fa-whatsapp"></i>
+                <h3>WhatsApp</h3>
+                <span>Chat Directo VIP</span>
+            </a>
+
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-card">
+                <i class="fa-brands fa-instagram"></i>
+                <h3>Instagram</h3>
+                <span>@aureliaparis.bo</span>
+            </a>
+
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-card">
+                <i class="fa-brands fa-facebook-f"></i>
+                <h3>Facebook</h3>
+                <span>Aurelia Haute Coiffure</span>
+            </a>
+        </div>
+
+        <div class="contact-form-wrapper">
+            <div class="form-header">
+                <span>¿NO TIENES REDES SOCIALES?</span>
+                <h3>Déjanos tu Comentario o Consulta</h3>
+                <div class="gold-divider"></div>
+            </div>
+
+            <form id="vip-contact-form" class="vip-form" onsubmit="enviarComentario(event)" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo</label>
+                        <input type="text" id="nombre" name="nombre" maxlength="50" placeholder="Ej. Camila Mendoza" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="correo">Correo Electrónico</label>
+                        <input type="email" id="correo" name="correo" placeholder="Ej. camila@gmail.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="fecha">Fecha</label>
+                    <input type="date" id="fecha" name="fecha" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="detalle">Detalle o Comentario</label>
+                    <textarea id="detalle" name="detalle" rows="4" placeholder="Escribe aquí tu consulta, pedido o comentario..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-gold full-width">Enviar Comentario VIP</button>
+                <p id="form-feedback" class="form-feedback"></p>
+            </form>
+        </div>
+    </section>
+
+    <aside id="cart-modal" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Tu Selección Privada</h3>
+            <button class="close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <p class="empty-msg">Tu bolsa de compras está vacía.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total Estimado:</span>
+                <span id="cart-total">Bs. 0.00</span>
+            </div>
+            <button class="btn-gold full-width" onclick="checkout()">Finalizar Compra VIP</button>
+        </div>
+    </aside>
+
+    <footer>
+        <div class="logo">AURELIA<span>PARIS</span></div>
+        <p>Distribuidor Oficial Autorizado de Alta Cosmética y Herramientas Térmicas de Lujo.</p>
+        <p class="copyright">&copy; 2026 Aurelia Haute Coiffure. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="/js/rutas.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

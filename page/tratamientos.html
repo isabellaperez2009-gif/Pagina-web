@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tratamientos Capilares | AURELIA PARIS</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        ENVÍO ASEGURADO DE CORTESÍA EN COMPRAS SUPERIORES A Bs. 1,800 | EDICIÓN LIMITADA ORO 24K
+    </div>
+
+    <header class="navbar">
+        <a href="/index.html" class="logo" style="text-decoration: none;">AURELIA<span>PARIS</span></a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="/index.html">Inicio</a></li>
+                <li><a href="/page/tratamientos.html" class="active">Tratamientos</a></li>
+                <li><a href="/page/planchas.html">Planchas</a></li>
+                <li><a href="/page/rizadoras-secadoras.html">Rizadoras & Secadoras</a></li>
+                <li><a href="/page/contactame.html">Contáctame</a></li>
+            </ul>
+        </nav>
+        <button class="cart-btn" onclick="toggleCart()">
+            Bolsa (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <section class="catalog-section">
+        <div class="section-header">
+            <span>COLECCIÓN BOTÁNICA & CAVIAR</span>
+            <h2>Tratamientos Capilares Exclusivos</h2>
+            <div class="gold-divider"></div>
+        </div>
+
+        <div class="product-grid">
+            <article class="product-card">
+                <div class="badge">BEST SELLER</div>
+                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80" alt="Elixir Oro 24K">
+                <div class="product-info">
+                    <span class="brand">ORIBE HAUTE</span>
+                    <h3>Elixir Sublimador Oro Líquido 24K</h3>
+                    <p>Sérum reparador intensivo con partículas de oro puro y aceite de argán marroquí prensado en frío.</p>
+                    <div class="price-row">
+                        <span class="price">Bs. 1,150.00</span>
+                        <button onclick="addToCart('Elixir Oro Líquido 24K', 1150)">Añadir</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80" alt="Mascarilla Caviar">
+                <div class="product-info">
+                    <span class="brand">KÉRASTASE CHRONOLOGISTE</span>
+                    <h3>Mascarilla Regeneradora de Caviar Negro</h3>
+                    <p>Reconstrucción celular profunda para fibra capilar dañada. Aporta brillo espejo inmediato.</p>
+                    <div class="price-row">
+                        <span class="price">Bs. 1,280.00</span>
+                        <button onclick="addToCart('Mascarilla Caviar Negro', 1280)">Añadir</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80" alt="Champú Trufa Blanca">
+                <div class="product-info">
+                    <span class="brand">ALTERNA LUXURY</span>
+                    <h3>Baño Capilar de Trufa Blanca y Perla</h3>
+                    <p>Limpieza ultra suave libre de sulfatos que equilibra el cuero cabelludo y sella la cutícula.</p>
+                    <div class="price-row">
+                        <span class="price">Bs. 920.00</span>
+                        <button onclick="addToCart('Baño de Trufa Blanca', 920)">Añadir</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=600&q=80" alt="Ampollas Células Madre">
+                <div class="product-info">
+                    <span class="brand">SISLEY HAIR RITUEL</span>
+                    <h3>Cofre Ampollas Células Madre Vegetales</h3>
+                    <p>Tratamiento intensivo de 8 semanas que frena la caída y redensifica el folículo desde la raíz.</p>
+                    <div class="price-row">
+                        <span class="price">Bs. 1,850.00</span>
+                        <button onclick="addToCart('Cofre Células Madre', 1850)">Añadir</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="badge">EDICIÓN LIMITADA</div>
+                <img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&w=600&q=80" alt="Bruma de Seda">
+                <div class="product-info">
+                    <span class="brand">BALMAIN PARIS</span>
+                    <h3>Bruma Protectora de Seda y Diamante</h3>
+                    <p>Escudo térmico hasta 230°C con proteínas de seda pura y fragancia exclusiva de alta perfumería.</p>
+                    <div class="price-row">
+                        <span class="price">Bs. 990.00</span>
+                        <button onclick="addToCart('Bruma de Seda Balmain', 990)">Añadir</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <aside id="cart-modal" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Tu Selección Privada</h3>
+            <button class="close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <p class="empty-msg">Tu bolsa de compras está vacía.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total Estimado:</span>
+                <span id="cart-total">Bs. 0.00</span>
+            </div>
+            <button class="btn-gold full-width" onclick="checkout()">Finalizar Compra VIP</button>
+        </div>
+    </aside>
+
+    <footer>
+        <div class="logo">AURELIA<span>PARIS</span></div>
+        <p>Distribuidor Oficial Autorizado de Alta Cosmética y Herramientas Térmicas de Lujo.</p>
+        <p class="copyright">&copy; 2026 Aurelia Haute Coiffure. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="/js/rutas.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

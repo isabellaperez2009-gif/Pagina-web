@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rizadoras y Secadoras | AURELIA PARIS</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        ENVÍO ASEGURADO DE CORTESÍA EN COMPRAS SUPERIORES A Bs. 1,800 | EDICIÓN LIMITADA ORO 24K
+    </div>
+
+    <header class="navbar">
+        <a href="/index.html" class="logo" style="text-decoration: none;">AURELIA<span>PARIS</span></a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="/index.html">Inicio</a></li>
+                <li><a href="/page/tratamientos.html">Tratamientos</a></li>
+                <li><a href="/page/planchas.html">Planchas</a></li>
+                <li><a href="/page/rizadoras-secadoras.html" class="active">Rizadoras & Secadoras</a></li>
+                <li><a href="/page/contactame.html">Contáctame</a></li>
+            </ul>
+        </nav>
+        <button class="cart-btn" onclick="toggleCart()">
+            Bolsa (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <section class="catalog-section">
+        <div class="section-header">
+            <span>VOLUMEN, ONDAS Y SECADO ULTRARRÁPIDO</span>
+            <h2>Rizadoras y Secadoras de Élite</h2>
+            <div class="gold-divider"></div>
+        </div>
+
+        <div class="product-grid">
+            <article class="product-card">
+                <div class="badge">EFECTO COANDA</div>
+                <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=600&q=80" alt="Dyson Airwrap">
+                <div class="product-info">
+                    <span class="brand">DYSON</span>
+                    <h3>Moldeador Multifunción Airwrap™ Complete Long</h3>
+                    <p>Riza, moldea y alisa utilizando aire aerodinámico sin calor extremo. Incluye estuche de cuero vegano burdeos.</p>
+                    <div class="price-row">
+                        <span class="price">Bs. 5,200.00</span>
+                        <button onclick="addToCart('Dyson Airwrap Complete', 5200)">Añadir</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=80" alt="T3 Whirl Trio">
+                <div class="product-info">
+                    <span class="brand">T3 MICRO</span>
+                    <h3>Rizador Intercambiable Whirl Trio Gold</h3>
+                    <p>Tres barriles de cerámica turmalina con tecnología Digital T3 SinglePass® para ondas glamurosas duraderas sin frizz.</p>
+                    <div class="price-row">
+                        <span class="price">Bs. 2,650.00</span>
+                        <button onclick="addToCart('T3 Whirl Trio Gold', 2650)">Añadir</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="badge">MOTOR DIGITAL</div>
+                <img src="https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&w=600&q=80" alt="Dyson Supersonic">
+                <div class="product-info">
+                    <span class="brand">DYSON</span>
+                    <h3>Secadora Dyson Supersonic™ Nural</h3>
+                    <p>Control inteligente de temperatura con sensores ToF que protegen el cuero cabelludo y potencian el brillo natural.</p>
+                    <div class="price-row">
+                        <span class="price">Bs. 3,990.00</span>
+                        <button onclick="addToCart('Dyson Supersonic Nural', 3990)">Añadir</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=600&q=80" alt="ghd Helios">
+                <div class="product-info">
+                    <span class="brand">GHD PROFESSIONAL</span>
+                    <h3>Secadora Profesional ghd Helios™ Burdeos</h3>
+                    <p>Motor Brushless de larga duración con tecnología Aeroprecis™ que genera un caudal de aire a 120 km/h ultra silencioso.</p>
+                    <div class="price-row">
+                        <span class="price">Bs. 2,450.00</span>
+                        <button onclick="addToCart('Secadora ghd Helios', 2450)">Añadir</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <aside id="cart-modal" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Tu Selección Privada</h3>
+            <button class="close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <p class="empty-msg">Tu bolsa de compras está vacía.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total Estimado:</span>
+                <span id="cart-total">Bs. 0.00</span>
+            </div>
+            <button class="btn-gold full-width" onclick="checkout()">Finalizar Compra VIP</button>
+        </div>
+    </aside>
+
+    <footer>
+        <div class="logo">AURELIA<span>PARIS</span></div>
+        <p>Distribuidor Oficial Autorizado de Alta Cosmética y Herramientas Térmicas de Lujo.</p>
+        <p class="copyright">&copy; 2026 Aurelia Haute Coiffure. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="/js/rutas.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,45 +1,18 @@
-const rutasPermitidas = {
-    'inicio': 'inicio',
-    'tratamientos': 'tratamientos',
-    'planchas': 'planchas',
-    'rizadoras-secadoras': 'rizadoras-secadoras',
-    'contactame': 'contactame'
-};
+// Gestor de rutas limpias para Aurelia Paris
+(function() {
+    const pathOriginal = window.location.pathname;
 
-const titulos = {
-    'inicio': 'AURELIA HAUTE COIFFURE | Alta Cosmética Capilar',
-    'tratamientos': 'Tratamientos Capilares | AURELIA PARIS',
-    'planchas': 'Planchas de Alta Gama | AURELIA PARIS',
-    'rizadoras-secadoras': 'Rizadoras y Secadoras | AURELIA PARIS',
-    'contactame': 'Contáctame VIP | AURELIA PARIS'
-};
+    // 1. Oculta "index.html", "/page/" y ".html" en la barra de direcciones
+    let pathLimpio = pathOriginal
+        .replace(/\/index\.html$/i, '/')
+        .replace(/\/page\//i, '/')
+        .replace(/\.html$/i, '');
 
-function limpiarUrl(rutaActual = 'inicio') {
-    const pathLimpio = window.location.pathname.replace(/\/(index\.html|inicio|tratamientos|planchas|rizadoras-secadoras|contactame)\/?$/i, '/') || '/';
-    const titulo = titulos[rutaActual] || titulos['inicio'];
-    window.history.replaceState({ seccion: rutaActual }, titulo, pathLimpio);
-    document.title = titulo;
-}
-
-function irASeccion(nombreRuta) {
-    const rutaValida = (nombreRuta in rutasPermitidas) ? nombreRuta : 'inicio';
-    const elemento = document.getElementById(rutasPermitidas[rutaValida]);
-
-    limpiarUrl(rutaValida);
-
-    if (elemento) {
-        elemento.scrollIntoView({ behavior: 'smooth' });
+    if (!pathLimpio) {
+        pathLimpio = '/';
     }
-}
 
-document.addEventListener('DOMContentLoaded', () => {
-    limpiarUrl('inicio');
-
-    document.querySelectorAll('[data-ruta]').forEach(enlace => {
-        enlace.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            irASeccion(enlace.getAttribute('data-ruta'));
-        });
-    });
-});
+    if (pathOriginal !== pathLimpio || window.location.hash) {
+        window.history.replaceState(null, '', pathLimpio);
+    }
+})();

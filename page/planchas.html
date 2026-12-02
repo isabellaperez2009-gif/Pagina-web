@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planchas de Alta Gama | AURELIA PARIS</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        ENVÍO ASEGURADO DE CORTESÍA EN COMPRAS SUPERIORES A Bs. 1,800 | EDICIÓN LIMITADA ORO 24K
+    </div>
+
+    <header class="navbar">
+        <a href="/index.html" class="logo" style="text-decoration: none;">AURELIA<span>PARIS</span></a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="/index.html">Inicio</a></li>
+                <li><a href="/page/tratamientos.html">Tratamientos</a></li>
+                <li><a href="/page/planchas.html" class="active">Planchas</a></li>
+                <li><a href="/page/rizadoras-secadoras.html">Rizadoras & Secadoras</a></li>
+                <li><a href="/page/contactame.html">Contáctame</a></li>
+            </ul>
+        </nav>
+        <button class="cart-btn" onclick="toggleCart()">
+            Bolsa (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <section class="catalog-section dark-burgundy-bg">
+        <div class="section-header">
+            <span>PRECISIÓN TÉRMICA PROFESIONAL</span>
+            <h2>Planchas Alisadoras de Alta Gama</h2>
+            <div class="gold-divider"></div>
+        </div>
+
+        <div class="product-grid">
+            <article class="product-card">
+                <div class="badge">TECNOLOGÍA FLEXIBLE</div>
+                <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=600&q=80" alt="Dyson Corrale">
+                <div class="product-info">
+                    <span class="brand">DYSON</span>
+                    <h3>Dyson Corrale™ Edición Burdeos & Oro</h3>
+                    <p>Placas flexibles de aleación de cobre y manganeso que moldean el cabello con la mitad de daño térmico. Inalámbrica.</p>
+                    <div class="price-row">
+                        <span class="price">Bs. 4,450.00</span>
+                        <button onclick="addToCart('Dyson Corrale Edición Oro', 4450)">Añadir</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=600&q=80" alt="ghd Chronos">
+                <div class="product-info">
+                    <span class="brand">GHD PROFESSIONAL</span>
+                    <h3>ghd Chronos™ Styler HD Motion-Responsive</h3>
+                    <p>Sensor inteligente que adapta la potencia 250 veces por segundo para un alisado de una sola pasada con 85% más brillo.</p>
+                    <div class="price-row">
+                        <span class="price">Bs. 3,100.00</span>
+                        <button onclick="addToCart('ghd Chronos Styler', 3100)">Añadir</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=600&q=80" alt="L'Oréal Steampod 4">
+                <div class="product-info">
+                    <span class="brand">L'ORÉAL PROFESSIONNEL</span>
+                    <h3>SteamPod 4.0 Tecnología de Vapor</h3>
+                    <p>Alisadora profesional con flujo continuo de vapor seco y placas de cerámica de alta resistencia recubiertas de aluminio.</p>
+                    <div class="price-row">
+                        <span class="price">Bs. 3,250.00</span>
+                        <button onclick="addToCart('L\'Oréal SteamPod 4.0', 3250)">Añadir</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <aside id="cart-modal" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Tu Selección Privada</h3>
+            <button class="close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <p class="empty-msg">Tu bolsa de compras está vacía.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total Estimado:</span>
+                <span id="cart-total">Bs. 0.00</span>
+            </div>
+            <button class="btn-gold full-width" onclick="checkout()">Finalizar Compra VIP</button>
+        </div>
+    </aside>
+
+    <footer>
+        <div class="logo">AURELIA<span>PARIS</span></div>
+        <p>Distribuidor Oficial Autorizado de Alta Cosmética y Herramientas Térmicas de Lujo.</p>
+        <p class="copyright">&copy; 2026 Aurelia Haute Coiffure. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="/js/rutas.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>
